@@ -1,0 +1,108 @@
+<svg viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg" fill="none">
+  <defs>
+    <!-- Outer disc gradient: 3D blue sphere look -->
+    <radialGradient id="discGrad" cx="42%" cy="36%" r="58%">
+      <stop offset="0%"   stop-color="#4A8ADE"/>
+      <stop offset="40%"  stop-color="#1D4ED8"/>
+      <stop offset="80%"  stop-color="#0F2F98"/>
+      <stop offset="100%" stop-color="#071A5E"/>
+    </radialGradient>
+    <!-- Disc edge/rim shading -->
+    <radialGradient id="rimGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="75%"  stop-color="transparent"/>
+      <stop offset="100%" stop-color="#061550" stop-opacity="0.45"/>
+    </radialGradient>
+    <!-- Inner white area gradient -->
+    <radialGradient id="innerGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"   stop-color="#FFFFFF"/>
+      <stop offset="65%"  stop-color="#EEF5FF"/>
+      <stop offset="100%" stop-color="#C8DEFF"/>
+    </radialGradient>
+    <!-- Central sphere gradient -->
+    <radialGradient id="sphereGrad" cx="36%" cy="32%" r="62%">
+      <stop offset="0%"   stop-color="#6AAEF5"/>
+      <stop offset="35%"  stop-color="#2563EB"/>
+      <stop offset="75%"  stop-color="#1040B8"/>
+      <stop offset="100%" stop-color="#071A5E"/>
+    </radialGradient>
+    <!-- Drop shadow filter -->
+    <filter id="discShadow" x="-25%" y="-20%" width="150%" height="165%">
+      <feDropShadow dx="0" dy="12" stdDeviation="20" flood-color="#0A2070" flood-opacity="0.42"/>
+    </filter>
+    <!-- Subtle glow on inner ring edge -->
+    <filter id="innerGlow" x="-5%" y="-5%" width="110%" height="110%">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- ── OUTER DISC ── -->
+  <circle cx="200" cy="170" r="132" fill="url(#discGrad)" filter="url(#discShadow)"/>
+  <!-- Rim darkening -->
+  <circle cx="200" cy="170" r="132" fill="url(#rimGrad)"/>
+  <!-- Subtle top-left highlight on disc -->
+  <ellipse cx="160" cy="116" rx="48" ry="30" fill="rgba(255,255,255,0.09)" transform="rotate(-30 160 116)"/>
+
+  <!-- ── INNER WHITE AREA ── -->
+  <circle cx="200" cy="170" r="74" fill="url(#innerGrad)"/>
+
+  <!-- ── CIRCUIT TRACES ── -->
+  <!-- Left: main horizontal -->
+  <line x1="126" y1="170" x2="76"  y2="170" stroke="#5AADEE" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Left: L-branch up from ~midpoint -->
+  <line x1="100" y1="170" x2="100" y2="148" stroke="#5AADEE" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Left: L-branch down -->
+  <line x1="88"  y1="170" x2="88"  y2="188" stroke="#5AADEE" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Left outer endpoint dot -->
+  <circle cx="76"  cy="170" r="4.5" fill="#5AADEE"/>
+  <!-- Left branch endpoint dots -->
+  <circle cx="100" cy="146" r="3.8" fill="#5AADEE"/>
+  <circle cx="88"  cy="190" r="3.5" fill="#5AADEE"/>
+
+  <!-- Right: main horizontal -->
+  <line x1="274" y1="170" x2="324" y2="170" stroke="#5AADEE" stroke-width="2.6" stroke-linecap="round"/>
+  <!-- Right: L-branch up -->
+  <line x1="300" y1="170" x2="300" y2="148" stroke="#5AADEE" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Right: L-branch down -->
+  <line x1="312" y1="170" x2="312" y2="188" stroke="#5AADEE" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- Right outer endpoint dot -->
+  <circle cx="324" cy="170" r="4.5" fill="#5AADEE"/>
+  <!-- Right branch endpoint dots -->
+  <circle cx="300" cy="146" r="3.8" fill="#5AADEE"/>
+  <circle cx="312" cy="190" r="3.5" fill="#5AADEE"/>
+
+  <!-- Top: vertical line going up -->
+  <line x1="200" y1="96"  x2="200" y2="58"  stroke="#5AADEE" stroke-width="2.6" stroke-linecap="round"/>
+  <circle cx="200" cy="56" r="4.2" fill="#5AADEE"/>
+
+  <!-- Bottom: short vertical line going down -->
+  <line x1="200" y1="244" x2="200" y2="218" stroke="#5AADEE" stroke-width="2.1" stroke-linecap="round"/>
+  <circle cx="200" cy="246" r="3.5" fill="#5AADEE"/>
+
+  <!-- Small accent dots on disc face -->
+  <circle cx="152" cy="112" r="2.8" fill="rgba(255,255,255,0.72)"/>
+  <circle cx="256" cy="102" r="2.2" fill="rgba(255,255,255,0.55)"/>
+  <circle cx="290" cy="218" r="1.9" fill="rgba(255,255,255,0.42)"/>
+  <circle cx="118" cy="210" r="2.1" fill="rgba(255,255,255,0.40)"/>
+  <!-- Diagonal sparkle -->
+  <circle cx="238" cy="122" r="2.0" fill="rgba(255,255,255,0.48)" opacity="0.6"/>
+  <circle cx="166" cy="238" r="1.7" fill="rgba(255,255,255,0.38)" opacity="0.6"/>
+
+  <!-- ── CENTRAL SPHERE ── -->
+  <circle cx="200" cy="170" r="23" fill="url(#sphereGrad)"/>
+  <!-- Sphere specular highlight -->
+  <ellipse cx="192" cy="162" rx="9" ry="7" fill="rgba(255,255,255,0.32)"/>
+  <!-- Tiny secondary highlight -->
+  <circle cx="205" cy="176" r="2.8" fill="rgba(255,255,255,0.12)"/>
+
+  <!-- ── TEXT ── -->
+  <text
+    x="200"
+    y="378"
+    font-family="'Helvetica Neue','Arial Black','Arial',sans-serif"
+    font-size="74"
+    font-weight="900"
+    fill="#1A2332"
+    text-anchor="middle"
+    letter-spacing="-2">Catalek</text>
+</svg>
